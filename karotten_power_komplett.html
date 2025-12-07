@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🥕 Karotten-Power: Der magische Schutzschild für deinen Bauch! 🦸‍♀️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-orange: #FF7043;
+            --brand-orange-dark: #D84315;
+            --brand-green: #66BB6A;
+            --brand-green-dark: #2E7D32;
+            --brand-blue: #42A5F5;
+            --brand-purple: #AB47BC;
+            --brand-yellow: #FFA726;
+            --text-main: #1a1a1a;
+            --text-muted: #546e7a;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-blur: 20px;
+            --shadow-float: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --radius-card: 28px;
+            --radius-btn: 50px;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background: url('https://images.unsplash.com/photo-1472141521881-95d0e87e2e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            animation: bounce 1s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        /* Schwimmende Karotten-Emojis */
+        .floating-carrots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .float-carrot {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 20s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 2px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-float);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--brand-orange), var(--brand-purple), var(--brand-blue), var(--brand-green));
+            border-radius: var(--radius-card);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .card:hover::before {
+            opacity: 0.3;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-right: 18px;
+            box-shadow: 0 6px 15px rgba(255, 112, 67, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .icon-box.green { 
+            background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark)); 
+            box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4); 
+        }
+        
+        .icon-box.blue { 
+            background: linear-gradient(135deg, var(--brand-blue), #1976D2); 
+            box-shadow: 0 6px 15px rgba(25, 118, 210, 0.4); 
+        }
+
+        .icon-box.purple { 
+            background: linear-gradient(135deg, var(--brand-purple), #8E24AA); 
+            box-shadow: 0 6px 15px rgba(171, 71, 188, 0.4); 
+        }
+
+        .icon-box.yellow { 
+            background: linear-gradient(135deg, var(--brand-yellow), #F57C00); 
+            box-shadow: 0 6px 15px rgba(255, 167, 38, 0.4); 
+        }
+
+        h2 { 
+            font-size: 1.6rem; 
+            font-weight: 700; 
+            color: var(--text-main); 
+            font-family: 'Comic Neue', cursive;
+        }
+
+        h3 { 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            margin: 20px 0 10px; 
+            color: var(--brand-orange-dark); 
+        }
+
+        p { 
+            color: var(--text-muted); 
+            font-size: 1rem; 
+            margin-bottom: 15px; 
+            line-height: 1.8;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, var(--brand-orange), var(--brand-yellow));
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: var(--radius-btn);
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary { background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-dark)); }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(255, 112, 67, 0.4); }
+        
+        .btn-hygiene { background: linear-gradient(90deg, var(--brand-blue), #1976D2); }
+        .btn-hygiene:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(66, 165, 245, 0.4); }
+
+        .btn-cook { background: linear-gradient(90deg, var(--brand-purple), #8E24AA); }
+        .btn-cook:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(171, 71, 188, 0.4); }
+
+        /* === GAME AREA === */
+        .game-area {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            border-radius: 20px;
+            border: 3px dashed #FFCCBC;
+            overflow: hidden;
+            margin: 25px 0;
+            cursor: pointer;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .worm {
+            position: absolute;
+            width: 30px;
+            height: 5px;
+            background: white;
+            border: 2px solid #CFD8DC;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.8s ease-out;
+        }
+
+        .worm::after {
+            content: '😈';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+        }
+
+        /* === INFO BOXES === */
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 236, 179, 0.8), rgba(255, 213, 79, 0.6));
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid var(--brand-yellow);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .info-box strong {
+            color: var(--brand-orange-dark);
+            font-size: 1.1rem;
+        }
+
+        .science-box {
+            background: linear-gradient(135deg, rgba(187, 222, 251, 0.8), rgba(144, 202, 249, 0.6));
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid var(--brand-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .science-box strong {
+            color: #1976D2;
+            font-size: 1.1rem;
+        }
+
+        /* === COOKING ANIMATION === */
+        .cooking-pot {
+            width: 100%;
+            max-width: 300px;
+            height: 250px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .pot {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #78909C, #546E7A);
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .pot-handle {
+            width: 30px;
+            height: 15px;
+            background: #455A64;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .pot-content {
+            width: 180px;
+            height: 100px;
+            background: linear-gradient(180deg, #FF7043, #D84315);
+            border-radius: 0 0 15px 15px;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: bubble-rise 3s infinite ease-in-out;
+        }
+
+        @keyframes bubble-rise {
+            0% {
+                bottom: 0;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100px;
+                opacity: 0;
+            }
+        }
+
+        .steam {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 60px;
+        }
+
+        .steam-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: steam-rise 2s infinite ease-out;
+        }
+
+        @keyframes steam-rise {
+            0% {
+                bottom: 0;
+                opacity: 0.8;
+                transform: translateX(0) scale(0.5);
+            }
+            100% {
+                bottom: 60px;
+                opacity: 0;
+                transform: translateX(20px) scale(1.5);
+            }
+        }
+
+        /* === TIMER DISPLAY === */
+        .timer-display {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--brand-purple);
+            margin: 20px 0;
+            font-family: 'Comic Neue', cursive;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* === PROGRESS BAR === */
+        .progress-container {
+            height: 40px;
+            background: #eee;
+            border-radius: 20px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand-blue), var(--brand-purple));
+            border-radius: 20px;
+            transition: width 1s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* === LIST STYLING === */
+        .cool-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .cool-list li {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            border-left: 5px solid var(--brand-orange);
+            transition: all 0.3s;
+        }
+
+        .cool-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cool-list li strong {
+            color: var(--brand-orange-dark);
+            font-size: 1.1rem;
+        }
+
+        /* === ACCORDION === */
+        details {
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid var(--brand-orange);
+            transition: all 0.3s;
+        }
+
+        details:hover {
+            box-shadow: 0 4px 15px rgba(255, 112, 67, 0.3);
+        }
+
+        summary {
+            padding: 18px;
+            cursor: pointer;
+            font-weight: 700;
+            background: linear-gradient(90deg, rgba(255, 112, 67, 0.2), rgba(171, 71, 188, 0.2));
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            color: var(--brand-orange-dark);
+        }
+
+        summary:hover {
+            background: linear-gradient(90deg, rgba(255, 112, 67, 0.3), rgba(171, 71, 188, 0.3));
+        }
+
+        details[open] summary {
+            border-bottom: 2px solid var(--brand-orange);
+        }
+
+        details div {
+            padding: 20px;
+        }
+
+        /* === ENZYME ANIMATION === */
+        .enzyme-formation {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #E1F5FE, #B3E5FC);
+            border-radius: 20px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--brand-blue);
+        }
+
+        .molecule {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--brand-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .molecule.sugar {
+            background: var(--brand-orange);
+        }
+
+        .molecule.enzyme {
+            background: var(--brand-green);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+            50% {
+                box-shadow: 0 0 20px var(--brand-green), 0 0 40px var(--brand-green);
+            }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.4rem; }
+            .card { padding: 25px; }
+            .icon-box { width: 50px; height: 50px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Schwebende Karotten-Dekoration -->
+    <div class="floating-carrots" id="floatingCarrots"></div>
+
+    <main class="container">
+        <!-- HERO -->
+        <header class="hero-section">
+            <h1>🥕 Karotten-Power 🥕</h1>
+            <p class="hero-subtitle">Der magische Schutzschild für deinen Bauch!</p>
+        </header>
+
+        <!-- CARD 1: EINFÜHRUNG -->
+        <section class="card">
+            <span class="tag">Willkommen</span>
+            <div class="card-header">
+                <div class="icon-box">🌟</div>
+                <h2>Warum Karotten so super sind!</h2>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.9;">
+                Hast du gewusst, dass Karotten <strong>echte Superhelden</strong> sind? Sie können deinem Bauch helfen, 
+                lästige kleine Würmer loszuwerden! Und das Beste: Sie schmecken auch noch lecker! 🎉
+            </p>
+            <p>
+                Aber das ist nicht alles! Wenn du Karotten auf eine ganz besondere Art kochst, werden sie zu einer 
+                <strong>Super-Medizin</strong>! Lass uns zusammen entdecken, wie das funktioniert! 🔬✨
+            </p>
+        </section>
+
+        <!-- CARD 2: WIE KAROTTEN WIRKEN (ROH) -->
+        <section class="card">
+            <span class="tag">Die Wissenschaft</span>
+            <div class="card-header">
+                <div class="icon-box green">🔬</div>
+                <h2>3 magische Kräfte der rohen Karotte</h2>
+            </div>
+            <p>Karotten sind schon seit sehr, sehr langer Zeit ein bewährtes Hausmittel. Hier erfährst du die modernen, wissenschaftlichen Gründe dafür:</p>
+
+            <div style="margin-top: 25px;">
+                <details>
+                    <summary>🧹 1. Der Darm-Besen (Mechanische Reinigung)</summary>
+                    <div>
+                        <p><strong>Was passiert?</strong></p>
+                        <p>Rohe Möhren enthalten unverdauliche Fasern (wie kleine Borsten eines Besens). Wenn du sie roh isst, bleiben diese Fasern fest und hart - sie quellen nicht auf wie beim Kochen!</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Wie funktioniert das?</strong></p>
+                        <p>Stell dir vor, diese Fasern sind wie ein Besen, der durch deinen Darm fegt! 🧹 Sie "schrubben" sanft die Darmwand und nehmen dabei die Würmer mit, die sich dort festhalten wollen.</p>
+                        
+                        <div class="info-box">
+                            <strong>💡 Lustiger Fakt:</strong> Dein Darm ist etwa 6-8 Meter lang - das sind ungefähr 20 Schritte! Die Karotten-Fasern wandern diese ganze Strecke und räumen dabei auf! 🚶‍♂️
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>😴 2. Die Wurm-Schläfchen (Ätherische Öle)</summary>
+                    <div>
+                        <p><strong>Was sind ätherische Öle?</strong></p>
+                        <p>Das sind natürliche Duft- und Wirkstoffe, die in der Karotte stecken. Sie riechen nicht nur gut, sondern können auch etwas Besonderes!</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Die Wirkung:</strong></p>
+                        <p>Diese Öle machen Würmer müde und schwach - als würden sie ein kleines Schläfchen machen! 😴 Ein müder Wurm kann sich nicht mehr richtig festhalten an der Darmwand.</p>
+                        
+                        <p>Und dann kommt der Karotten-Besen und... <em>schwupp!</em> ... fegt den schläfrigen Wurm einfach raus! 🌪️</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>🛡️ 3. Der Schutzschild (Falcarinol)</summary>
+                    <div>
+                        <p><strong>Was ist Falcarinol?</strong></p>
+                        <p>Das ist ein natürliches "Pflanzengift" (keine Angst, für dich völlig ungefährlich!), das die Karotte nutzt, um sich selbst vor Pilzen und Schädlingen zu schützen.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Für dich ein Helfer:</strong></p>
+                        <p>Was für die Karotte ein Schutzschild ist, ist auch für deinen Bauch super! Wissenschaftler haben herausgefunden, dass Falcarinol gegen verschiedene Mikroben (winzige Lebewesen) wirkt - und Würmern gefällt es gar nicht! 🦠</p>
+                        
+                        <div class="science-box">
+                            <strong>🔬 Wissenschafts-Info:</strong> Falcarinol gehört zur Gruppe der "Polyacetylene" - das sind besondere chemische Verbindungen, die in Doldenblütlern (wie Karotten, Sellerie, Petersilie) vorkommen.
+                        </div>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="info-box" style="margin-top: 25px;">
+                <strong>💡 Profi-Tipp zum rohen Essen:</strong><br>
+                Raspele die Möhren ganz fein! Dadurch wird die Oberfläche viel größer, und die Wirkstoffe (Öle und Falcarinol) werden viel besser freigesetzt als beim Kauen ganzer Stücke. Außerdem können die Fasern dann noch besser "kehren"! 🥕✨
+            </div>
+        </section>
+
+        <!-- CARD 3: DIE MORO'SCHE SUPPE -->
+        <section class="card">
+            <span class="tag">🌟 Super-Methode</span>
+            <div class="card-header">
+                <div class="icon-box purple">⏰</div>
+                <h2>Die magische 2-Stunden-Suppe!</h2>
+            </div>
+            
+            <p style="font-size: 1.1rem; line-height: 1.9;">
+                Jetzt wird es richtig spannend! 🎯 Wenn du Karotten sehr, sehr lange kochst (mindestens 90 Minuten, am besten 2 Stunden!), passiert etwas <strong>MAGISCHES</strong>: Es entstehen winzige Zucker-Moleküle, die wie ein Super-Schutzschild wirken! 🛡️
+            </p>
+
+            <h3 style="margin-top: 25px;">👨‍⚕️ Erfunden von einem schlauen Doktor</h3>
+            <p>
+                Diese besondere Suppe wurde vor über 100 Jahren (im Jahr 1908!) von einem deutschen Arzt namens 
+                <strong>Professor Ernst Moro</strong> erfunden. Er war Kinderarzt und wollte kranken Kindern helfen, 
+                die schlimmen Durchfall hatten. Und was hat funktioniert? Genau - seine Karottensuppe! 🥕🥄
+            </p>
+
+            <div class="science-box" style="margin-top: 25px;">
+                <strong>🔬 Was passiert beim langen Kochen?</strong><br><br>
+                
+                <p><strong>Schritt 1 - Die Karotte zerfällt:</strong></p>
+                <p>Karotten bestehen aus langen Zucker-Ketten (wie eine Perlenkette). Wenn du sie kochst, werden diese Ketten durch die Hitze immer mehr aufgebrochen.</p>
+                
+                <p style="margin-top: 15px;"><strong>Schritt 2 - Die Zauberstunde (nach 90-120 Minuten):</strong></p>
+                <p>Nach etwa 1,5 bis 2 Stunden Kochen entstehen ganz besondere kleine Zucker-Moleküle: <strong>Oligosaccharide</strong>. Das ist ein kompliziertes Wort und bedeutet "wenige Zucker" (oligo = wenig, saccharid = Zucker).</p>
+                
+                <p style="margin-top: 15px;"><strong>Schritt 3 - Der geniale Trick:</strong></p>
+                <p>Diese Oligosaccharide sehen für Bakterien und manche Würmer aus wie die Darmwand! 🎭 Die Würmer und Bakterien wollen sich eigentlich an der echten Darmwand festhalten, aber sie "verwechseln" das und halten sich stattdessen an den Zucker-Molekülen fest!</p>
+                
+                <p style="margin-top: 15px;"><strong>Schritt 4 - Raus damit! 💨</strong></p>
+                <p>Die Zucker-Moleküle mit den daran klebenden Würmern werden dann einfach mit dem normalen Stuhlgang ausgeschieden. Die Würmer können sich nicht mehr an der echten Darmwand festhalten! 🎉</p>
+            </div>
+
+            <h3 style="margin-top: 30px;">🍲 So kochst du die Super-Suppe:</h3>
+            <ul class="cool-list">
+                <li><strong>Schritt 1:</strong> Nimm 500g geschälte Karotten und schneide sie in kleine Stücke 🔪</li>
+                <li><strong>Schritt 2:</strong> Gib sie in einen Topf mit 1 Liter Wasser 💧</li>
+                <li><strong>Schritt 3:</strong> Bringe das Wasser zum Kochen 🔥</li>
+                <li><strong>Schritt 4:</strong> Jetzt kommt das Wichtigste: Lass die Karotten <strong>mindestens 90 Minuten, besser 2 Stunden</strong> bei mittlerer Hitze köcheln! ⏰</li>
+                <li><strong>Schritt 5:</strong> Püriere alles zu einer glatten Suppe mit einem Pürierstab 🥄</li>
+                <li><strong>Schritt 6:</strong> Fülle mit Wasser auf 1 Liter auf (es ist beim Kochen verdampft) 💧</li>
+                <li><strong>Schritt 7:</strong> Gib 3 Gramm Salz dazu (etwa 1 Teelöffel) 🧂</li>
+            </ul>
+
+            <div class="info-box" style="margin-top: 25px;">
+                <strong>⚡ Warum genau 2 Stunden?</strong><br>
+                Bei kürzerer Kochzeit (z.B. nur 30 Minuten) werden die langen Zucker-Ketten noch nicht genug aufgebrochen. Die magischen Oligosaccharide entstehen erst nach längerer Zeit! Je länger du kochst (bis zu 2-3 Stunden), desto mehr dieser hilfreichen Moleküle entstehen! 🔬
+            </div>
+
+            <!-- Cooking Animation -->
+            <div class="cooking-pot" id="cookingPot">
+                <div class="steam">
+                    <div class="steam-particle" style="left: 20px; animation-delay: 0s;"></div>
+                    <div class="steam-particle" style="left: 50px; animation-delay: 0.5s;"></div>
+                    <div class="steam-particle" style="left: 80px; animation-delay: 1s;"></div>
+                </div>
+                <div class="pot">
+                    <div class="pot-handle"></div>
+                    <div class="pot-content" id="potContent">
+                        <!-- Bubbles werden per JavaScript hinzugefügt -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-display" id="cookTimer">00:00:00</div>
+            
+            <button class="btn btn-cook" onclick="startCookingTimer()">
+                🔥 2-Stunden-Koch-Timer starten! 🔥
+            </button>
+
+            <h3 style="margin-top: 30px;">🍽️ Wie isst man die Suppe?</h3>
+            <p>
+                Gib deinem Kind mehrmals am Tag kleine Portionen (etwa eine halbe Tasse). 
+                Am besten vor dem Essen, damit die Oligosaccharide ihre Arbeit machen können!
+            </p>
+            
+            <div class="info-box">
+                <strong>👶 Für die Kleinsten:</strong> Die Moro'sche Suppe ist sogar für Babys ab 6 Monaten geeignet! 
+                Sie ist sehr sanft und gut verträglich. Bei Durchfall hat sie schon Millionen von Kindern geholfen! 💕
+            </div>
+        </section>
+
+        <!-- CARD 4: ENZYME FORMATION VISUALIZATION -->
+        <section class="card">
+            <span class="tag">Animation</span>
+            <div class="card-header">
+                <div class="icon-box blue">⚡</div>
+                <h2>So entstehen die Zucker-Moleküle!</h2>
+            </div>
+            
+            <p>Schau dir an, was beim Kochen in der Karotte passiert! Die großen Zucker-Ketten (orange) werden zu vielen kleinen Oligosacchariden (grün)!</p>
+            
+            <div class="enzyme-formation" id="enzymeAnimation">
+                <!-- Animation wird per JavaScript erstellt -->
+            </div>
+            
+            <button class="btn btn-primary" onclick="startEnzymeAnimation()">
+                🔬 Zeig mir die Verwandlung! 🔬
+            </button>
+
+            <div class="science-box" style="margin-top: 25px;">
+                <strong>🧪 Die Chemie dahinter (für Neugierige):</strong><br><br>
+                
+                <p><strong>Pektin:</strong> Das ist der "Kleber" zwischen den Karottenzellen. Beim langen Kochen wird er aufgelöst.</p>
+                
+                <p><strong>Lange Zucker-Ketten (Polysaccharide):</strong> Werden durch Hitze in kürzere Stücke geschnitten.</p>
+                
+                <p><strong>Oligosaccharide:</strong> Die entstehen aus den kürzeren Stücken und haben genau die richtige Größe, um die Bakterien und Würmer zu täuschen! Sie bestehen aus 3-10 Zucker-Bausteinen.</p>
+                
+                <p style="margin-top: 15px;"><em>Fun Fact: Ein einziges Oligosaccharid ist so klein, dass man 10.000.000 davon braucht, um einen Punkt in diesem Text zu füllen! 🔬</em></p>
+            </div>
+        </section>
+
+        <!-- CARD 5: INTERACTIVE GAME -->
+        <section class="card">
+            <span class="tag">Spiel</span>
+            <div class="card-header">
+                <div class="icon-box blue">🎮</div>
+                <h2>Spiel: Karotten-Besen im Einsatz!</h2>
+            </div>
+            <p>Sieh, wie die Karotten-Fasern die Würmer aus dem Darm kehren! Klicke auf den Button! 🧹</p>
+
+            <div class="game-area" id="gutSim">
+                <!-- JS generiert Würmer -->
+            </div>
+
+            <button class="btn btn-primary" onclick="startSim()">
+                🧹 Karotten-Besen aktivieren! 🧹
+            </button>
+        </section>
+
+        <!-- CARD 6: POWER-UPS -->
+        <section class="card">
+            <span class="tag">Extra Power</span>
+            <div class="card-header">
+                <div class="icon-box green">🌿</div>
+                <h2>Die Super-Verbündeten der Karotte</h2>
+            </div>
+            <p>Kombiniere Karotten mit diesen anderen Lebensmitteln für noch mehr Power! 💪</p>
+            
+            <ul class="cool-list">
+                <li>
+                    <strong>🥥 Kokosöl:</strong> Enthält Laurinsäure - ein Fett, das Würmer überhaupt nicht mögen! 
+                    Du kannst einen Teelöffel Kokosöl in die Moro-Suppe rühren!
+                    <div class="info-box" style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Wie wirkt's?</strong> Laurinsäure zerstört die äußere Hülle von Würmern und Bakterien wie eine kleine Explosion! 💥
+                    </div>
+                </li>
+                <li>
+                    <strong>🎃 Kürbiskerne:</strong> Enthalten Cucurbitin - eine spezielle Aminosäure, die Würmer lähmt (genau wie die Karotten-Öle!)
+                    <div class="info-box" style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Tipp:</strong> Mahle die Kürbiskerne zu Pulver und rühre sie in die Suppe! Oder iss einfach eine Handvoll als Snack! 🌰
+                    </div>
+                </li>
+                <li>
+                    <strong>🧄 Knoblauch:</strong> Das Allicin (der Stoff, der Knoblauch scharf macht) wirkt stark desinfizierend im Darm!
+                    <div class="info-box" style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Wissenschaft:</strong> Allicin kann sogar Wurm-Eier abtöten! Aber Vorsicht: Nicht zu viel - es kann auch den Magen reizen! 🔥
+                    </div>
+                </li>
+                <li>
+                    <strong>🍍 Papaya:</strong> Enthält das Enzym Papain, das Protein-Strukturen auflöst - auch die äußere Hülle von Würmern!
+                    <div class="info-box" style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Bonus:</strong> Papaya schmeckt auch noch super lecker! Die Kerne (ja, die schwarzen Kügelchen!) sind besonders wirksam! 🌴
+                    </div>
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">🥗 Der ultimative Anti-Wurm-Smoothie</h3>
+            <div class="science-box">
+                <p><strong>Rezept:</strong></p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li>✓ 1 kleine Karotte (roh, fein gerieben)</li>
+                    <li>✓ 1 Teelöffel Kokosöl</li>
+                    <li>✓ 5 Kürbiskerne</li>
+                    <li>✓ 1 kleine Knoblauchzehe (optional, für Mutige! 😄)</li>
+                    <li>✓ 1/2 Papaya mit ein paar Kernen</li>
+                    <li>✓ 100ml Wasser oder Apfelsaft</li>
+                </ul>
+                <p style="margin-top: 15px;">Alles zusammen mixen - fertig ist der Super-Schutz-Trunk! 🥤✨</p>
+            </div>
+        </section>
+
+        <!-- CARD 7: HYGIENE -->
+        <section class="card">
+            <span class="tag">Wichtig!</span>
+            <div class="card-header">
+                <div class="icon-box blue">🧼</div>
+                <h2>Der Hygiene-Masterplan</h2>
+            </div>
+            <p>Karotten helfen beim "Rausschmeißen" der Würmer, aber <strong>Hygiene</strong> verhindert, dass sie wiederkommen! 🛡️</p>
+
+            <div class="info-box">
+                <strong>😱 Wusstest du?</strong> Wurm-Eier können bis zu <strong>2 Wochen</strong> auf Spielzeug, 
+                Türklinken und anderen Oberflächen überleben! Sie sind winzig klein (nur 0,05 mm) - du kannst sie 
+                mit bloßem Auge nicht sehen! 🔬
+            </div>
+
+            <h3 style="margin-top: 25px;">🧺 Die 60°C Regel</h3>
+            <div style="background: white; border-radius: 15px; padding: 25px; margin: 20px 0; border-left: 5px solid var(--brand-blue);">
+                <p style="font-size: 1.1rem; margin-bottom: 15px;">
+                    <strong>Diese Dinge MÜSSEN bei 60°C gewaschen werden:</strong>
+                </p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 10px;">🩲 Unterwäsche</li>
+                    <li style="margin-bottom: 10px;">👕 Schlafanzüge</li>
+                    <li style="margin-bottom: 10px;">🛁 Handtücher</li>
+                    <li style="margin-bottom: 10px;">🛏️ Bettwäsche</li>
+                </ul>
+                <div class="science-box" style="margin-top: 15px;">
+                    <strong>Warum 60°C?</strong> Bei dieser Temperatur werden die Eiweiße in den Wurm-Eiern zerstört - 
+                    wie beim Kochen eines Eies! Das Ei wird fest und die Würmer können nicht mehr schlüpfen! 🥚
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">👐 Hände richtig waschen (mindestens 30 Sekunden!)</h3>
+            <p>Das ist SUPER wichtig, weil die Eier oft über die Hände übertragen werden!</p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="washBar" style="width: 0%;">
+                    <span id="washBarText">0%</span>
+                </div>
+            </div>
+            <p id="washText" style="text-align: center; font-weight: bold; min-height: 1.5em; color: var(--brand-blue); font-size: 1.2rem;">
+                Drücke auf Start! 👇
+            </p>
+            
+            <button class="btn btn-hygiene" onclick="startWashTimer()">
+                🖐 Start: Hygiene-Timer (30 Sek.) 🖐
+            </button>
+
+            <div style="margin-top: 30px; background: rgba(255,245,220,0.8); padding: 20px; border-radius: 15px; border-left: 5px solid var(--brand-yellow);">
+                <h3 style="margin-top: 0; color: var(--brand-orange-dark);">📋 Die komplette Hygiene-Checkliste:</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 10px;">✅ Hände waschen: Nach dem Klo, vor dem Essen, nach dem Spielen draußen</li>
+                    <li style="margin-bottom: 10px;">✅ Fingernägel kurz schneiden (Würmer-Eier verstecken sich gerne darunter! 😈)</li>
+                    <li style="margin-bottom: 10px;">✅ Morgens und abends duschen (besonders den Po-Bereich gut waschen)</li>
+                    <li style="margin-bottom: 10px;">✅ Täglich frische Unterwäsche anziehen</li>
+                    <li style="margin-bottom: 10px;">✅ Nicht am Po kratzen (schwierig, aber wichtig!)</li>
+                    <li style="margin-bottom: 10px;">✅ Spielzeug regelmäßig reinigen oder heiß abwaschen</li>
+                    <li style="margin-bottom: 10px;">✅ Keine Finger in den Mund stecken</li>
+                </ul>
+            </div>
+
+            <a href="https://www.infektionsschutz.de/hygienetipps/haende-waschen/" target="_blank" 
+               style="display:block; text-align:center; color: var(--text-muted); font-size: 0.9rem; 
+                      text-decoration: none; margin-top: 20px; background: white; padding: 15px; 
+                      border-radius: 10px;">
+                🔗 Noch mehr Infos: Bundeszentrale für gesundheitliche Aufklärung
+            </a>
+        </section>
+
+        <!-- CARD 8: FUN FACTS -->
+        <section class="card">
+            <span class="tag">Wissen</span>
+            <div class="card-header">
+                <div class="icon-box yellow">🤓</div>
+                <h2>Verrückte Fakten über Karotten!</h2>
+            </div>
+            
+            <ul class="cool-list">
+                <li>
+                    <strong>🎨 Karotten waren früher lila!</strong><br>
+                    Ja, wirklich! Die ersten Karotten waren lila, nicht orange! Die orangenen Karotten wurden erst im 17. Jahrhundert in Holland gezüchtet - zu Ehren des niederländischen Königshauses (dessen Farbe orange war)! 👑
+                </li>
+                <li>
+                    <strong>👀 Macht Karotten wirklich bessere Augen?</strong><br>
+                    Jein! Karotten enthalten Beta-Carotin, das der Körper in Vitamin A umwandelt. Das ist wichtig für die Augen. 
+                    Aber: Du bekommst keine Super-Augen wie ein Adler! 🦅 (Das war ein Trick im 2. Weltkrieg - die Briten 
+                    wollten verstecken, dass sie Radar hatten, also sagten sie, ihre Piloten essen viele Karotten!)
+                </li>
+                <li>
+                    <strong>🏆 Der Weltrekord:</strong><br>
+                    Die längste Karotte der Welt war 6,24 Meter lang! 😱 Sie wurde 2017 von einem Amerikaner gezüchtet. 
+                    Die schwerste Karotte wog 10,17 kg - so viel wie ein kleiner Hund! 🐕
+                </li>
+                <li>
+                    <strong>🌍 Weltweit gegessen:</strong><br>
+                    Jedes Jahr werden weltweit etwa 40 Millionen Tonnen Karotten angebaut! Wenn man die alle 
+                    in eine Linie legen würde, könnte man damit etwa 50x zum Mond und zurück! 🚀🌙
+                </li>
+                <li>
+                    <strong>💪 Karotten sind sportlich!</strong><br>
+                    Karotten enthalten viele Kohlenhydrate - das ist Energie für deinen Körper! Deshalb essen 
+                    viele Sportler Karotten vor dem Training. Sogar Pferde lieben sie! 🐴
+                </li>
+            </ul>
+        </section>
+
+        <!-- DISCLAIMER -->
+        <footer style="margin-bottom: 50px; text-align: center;">
+            <div style="background: rgba(255,255,255,0.95); padding: 30px; border-radius: 20px; 
+                        border: 3px solid #ffccbc; box-shadow: 0 8px 30px rgba(0,0,0,0.2);">
+                <h3 style="color: #D84315; margin-top: 0; font-size: 1.3rem;">⚠️ Wichtiger Hinweis für Eltern ⚠️</h3>
+                <p style="font-size: 1rem; margin-bottom: 15px; line-height: 1.8;">
+                    Diese Informationen dienen der <strong>Aufklärung und Unterstützung</strong>. 
+                    Bei akutem Wurmbefall ist eine <strong>ärztliche Behandlung</strong> oft unumgänglich, 
+                    um die Infektionskette sicher zu unterbrechen.
+                </p>
+                <p style="font-size: 1rem; margin-bottom: 15px; line-height: 1.8;">
+                    <strong>Wurmkuren mit Medikamenten</strong> (wie Mebendazol oder Pyrantel) wirken schnell und zuverlässig. 
+                    Karotten und die Moro'sche Suppe sind hervorragende <strong>unterstützende Maßnahmen</strong> und zur 
+                    <strong>Vorbeugung</strong>, ersetzen aber nicht die medizinische Therapie bei starkem Befall!
+                </p>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0;">
+                    <strong>Bei Symptomen wie:</strong> starkem Juckreiz am Po (besonders nachts), Bauchschmerzen, 
+                    Gewichtsverlust, sichtbaren Würmern im Stuhl → <strong>ab zum Kinderarzt! 👨‍⚕️</strong>
+                </p>
+            </div>
+            <p style="margin-top: 30px; color: rgba(255,255,255,0.9); font-size: 0.9rem; text-shadow: 0 2px 5px rgba(0,0,0,0.3);">
+                © 2024 HealthyKids Design · Mit ❤️ für gesunde Kinder gemacht
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // ============================================
+        // FLOATING CARROTS BACKGROUND ANIMATION
+        // ============================================
+        function createFloatingCarrots() {
+            const container = document.getElementById('floatingCarrots');
+            const carrotCount = 8;
+            
+            for(let i = 0; i < carrotCount; i++) {
+                const carrot = document.createElement('div');
+                carrot.className = 'float-carrot';
+                carrot.textContent = '🥕';
+                carrot.style.left = Math.random() * 100 + '%';
+                carrot.style.animationDuration = (15 + Math.random() * 10) + 's';
+                carrot.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(carrot);
+            }
+        }
+        
+        createFloatingCarrots();
+
+        // ============================================
+        // GUT SIMULATION (WORM SWEEPING)
+        // ============================================
+        const gutSim = document.getElementById('gutSim');
+        
+        function spawnWorms() {
+            gutSim.innerHTML = '';
+            for(let i=0; i<10; i++) {
+                let w = document.createElement('div');
+                w.className = 'worm';
+                w.style.top = Math.random() * 160 + 20 + 'px';
+                w.style.left = Math.random() * 80 + 10 + '%';
+                w.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                gutSim.appendChild(w);
+            }
+        }
+        
+        spawnWorms();
+
+        function startSim() {
+            const worms = document.querySelectorAll('.worm');
+            if(worms.length === 0) { spawnWorms(); return; }
+
+            // Create broom overlay
+            let broom = document.createElement('div');
+            broom.style.position = 'absolute';
+            broom.style.top = '0';
+            broom.style.left = '-150px';
+            broom.style.width = '150px';
+            broom.style.height = '100%';
+            broom.style.background = 'linear-gradient(90deg, transparent, rgba(255, 112, 67, 0.9), rgba(255, 167, 38, 0.9))';
+            broom.style.zIndex = '10';
+            broom.style.transition = 'left 2s ease-in-out';
+            broom.innerHTML = '<div style="font-size: 4rem; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">🧹</div>';
+            gutSim.appendChild(broom);
+
+            // Animate broom
+            requestAnimationFrame(() => {
+                broom.style.left = '120%';
+            });
+
+            // Sweep away worms
+            worms.forEach((w, i) => {
+                setTimeout(() => {
+                    w.style.left = '120%';
+                    w.style.opacity = '0';
+                    w.style.transform += ' rotate(720deg) scale(0.5)';
+                }, 300 + (i * 150));
+            });
+
+            // Cleanup and success message
+            setTimeout(() => {
+                broom.remove();
+                let msg = document.createElement('div');
+                msg.innerHTML = "✨ <strong>Darm sauber!</strong> ✨";
+                msg.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-weight: bold;
+                    font-size: 1.8rem;
+                    color: #2E7D32;
+                    text-shadow: 0 2px 10px rgba(46, 125, 50, 0.5);
+                    animation: bounce 0.5s ease-in-out;
+                `;
+                gutSim.appendChild(msg);
+                
+                setTimeout(() => { spawnWorms(); }, 3000);
+            }, 2200);
+        }
+
+        // ============================================
+        // COOKING TIMER (2 HOURS)
+        // ============================================
+        let cookingInterval;
+        let cookingSeconds = 0;
+        const COOKING_TIME = 7200; // 2 hours in seconds
+
+        function startCookingTimer() {
+            clearInterval(cookingInterval);
+            cookingSeconds = 0;
+            
+            const timerDisplay = document.getElementById('cookTimer');
+            const potContent = document.getElementById('potContent');
+            
+            // Add bubbles
+            potContent.innerHTML = '';
+            for(let i = 0; i < 6; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.width = (Math.random() * 15 + 10) + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.left = (Math.random() * 80 + 10) + '%';
+                bubble.style.animationDelay = (Math.random() * 2) + 's';
+                potContent.appendChild(bubble);
+            }
+            
+            cookingInterval = setInterval(() => {
+                cookingSeconds++;
+                
+                const hours = Math.floor(cookingSeconds / 3600);
+                const minutes = Math.floor((cookingSeconds % 3600) / 60);
+                const seconds = cookingSeconds % 60;
+                
+                timerDisplay.textContent = 
+                    String(hours).padStart(2, '0') + ':' + 
+                    String(minutes).padStart(2, '0') + ':' + 
+                    String(seconds).padStart(2, '0');
+                
+                // Change color based on progress
+                if(cookingSeconds >= 5400 && cookingSeconds < COOKING_TIME) {
+                    // 90 minutes reached
+                    timerDisplay.style.color = '#FFA726';
+                } else if(cookingSeconds >= COOKING_TIME) {
+                    timerDisplay.style.color = '#66BB6A';
+                    timerDisplay.textContent += ' ✅ FERTIG!';
+                    clearInterval(cookingInterval);
+                    
+                    // Success animation
+                    potContent.style.background = 'linear-gradient(180deg, #66BB6A, #2E7D32)';
+                }
+            }, 1000);
+        }
+
+        // ============================================
+        // ENZYME FORMATION ANIMATION
+        // ============================================
+        function startEnzymeAnimation() {
+            const container = document.getElementById('enzymeAnimation');
+            container.innerHTML = '';
+            
+            // Create initial long sugar chains
+            for(let i = 0; i < 4; i++) {
+                const molecule = document.createElement('div');
+                molecule.className = 'molecule sugar';
+                molecule.textContent = '🔗';
+                molecule.style.left = (20 + i * 60) + 'px';
+                molecule.style.top = '80px';
+                molecule.style.fontSize = '2rem';
+                container.appendChild(molecule);
+            }
+            
+            setTimeout(() => {
+                container.innerHTML = '<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: bold; color: var(--brand-purple);">⚡ Hitze wirkt... ⚡</div>';
+            }, 2000);
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+                
+                // Create many small oligosaccharides
+                for(let i = 0; i < 12; i++) {
+                    const molecule = document.createElement('div');
+                    molecule.className = 'molecule enzyme';
+                    molecule.textContent = '✨';
+                    molecule.style.left = (Math.random() * 90 + 5) + '%';
+                    molecule.style.top = (Math.random() * 70 + 15) + '%';
+                    molecule.style.animationDelay = (i * 0.1) + 's';
+                    container.appendChild(molecule);
+                }
+                
+                const label = document.createElement('div');
+                label.innerHTML = '<strong style="color: var(--brand-green); font-size: 1.2rem;">🎉 Oligosaccharide entstanden! 🎉</strong>';
+                label.style.cssText = 'position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); text-align: center;';
+                container.appendChild(label);
+            }, 4000);
+        }
+
+        // ============================================
+        // HAND WASHING TIMER
+        // ============================================
+        let washInterval;
+        function startWashTimer() {
+            const bar = document.getElementById('washBar');
+            const barText = document.getElementById('washBarText');
+            const text = document.getElementById('washText');
+            let width = 0;
+            const duration = 30;
+            
+            clearInterval(washInterval);
+            bar.style.width = '0%';
+            bar.style.background = 'linear-gradient(90deg, var(--brand-blue), var(--brand-purple))';
+            barText.textContent = '0%';
+            
+            const steps = [
+                "💦 Hände nass machen",
+                "🧼 Rundum einseifen",
+                "🖐 Handflächen reiben",
+                "🖖 Zwischen den Fingern",
+                "👍 Daumen nicht vergessen",
+                "💅 Unter den Fingernägeln",
+                "🌊 Gründlich abspülen",
+                "✨ Sauber abtrocknen"
+            ];
+
+            let counter = 0;
+            washInterval = setInterval(() => {
+                counter++;
+                let pct = Math.floor((counter / duration) * 100);
+                bar.style.width = pct + '%';
+                barText.textContent = pct + '%';
+                
+                let stepIndex = Math.floor((counter / duration) * steps.length);
+                if(stepIndex < steps.length) {
+                    text.innerHTML = `<strong>${steps[stepIndex]}</strong><br><span style="font-size: 0.9rem;">(noch ${duration - counter} Sekunden)</span>`;
+                }
+
+                if(counter >= duration) {
+                    clearInterval(washInterval);
+                    text.innerHTML = "<strong style='color: #66BB6A; font-size: 1.5rem;'>🎉 Perfekt sauber! Super gemacht! 🎉</strong>";
+                    bar.style.background = 'linear-gradient(90deg, #66BB6A, #2E7D32)';
+                    barText.textContent = '100% ✅';
+                }
+            }, 1000);
+        }
+
+        // ============================================
+        // AUTO-START COOKING ANIMATION
+        // ============================================
+        window.addEventListener('load', () => {
+            // Add initial bubbles to cooking pot
+            const potContent = document.getElementById('potContent');
+            for(let i = 0; i < 4; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.width = (Math.random() * 12 + 8) + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.left = (Math.random() * 80 + 10) + '%';
+                bubble.style.animationDelay = (Math.random() * 2) + 's';
+                potContent.appendChild(bubble);
+            }
+        });
+    </script>
+</body>
+</html>
